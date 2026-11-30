@@ -11,7 +11,7 @@ const members = [...users, self]
 function member(id: string) { return members.find(person => person.id === id)! }
 function Avatar({id, small = false}: {id: string, small?: boolean}) {
   const index = users.findIndex(person => person.id === id)
-  return index < 0 ? <span className="self-avatar">В</span> : <img alt="" draggable={false} className={small ? 'mini-avatar' : 'avatar'} src={'/avatars/' + index + '.png'} />
+  return index < 0 ? <span className="self-avatar">В</span> : <img alt="" draggable={false} className={small ? 'mini-avatar' : 'avatar'} src={`./avatars/${index}.png`} />
 }
 function StatusBar() {
   return <div className="status" aria-hidden="true"><b>12:55</b><div className="radios"><span className="signal"><i/><i/><i/><i/></span><Wifi size={16} strokeWidth={3.2}/><span className="battery">45<Zap size={9} fill="currentColor"/></span></div></div>
